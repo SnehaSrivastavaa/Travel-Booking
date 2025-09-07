@@ -1,0 +1,418 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trip Mondo — Explore the world</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand:#0d6efd;
+      --dark:#0b1220;
+      --muted:#6b7a90;
+      --accent:#20c997;
+    }
+    *{ font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    body{ color:#142032; }
+    .glass{
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 1rem;
+    }
+    /* Hero */
+    .hero{
+      position:relative; min-height: 92vh; display:grid; place-items:center; color:#fff; overflow:hidden;
+    }
+    .hero:before{
+      content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(6, 12, 24, .65) 0%, rgba(6,12,24,.35) 50%, rgba(6,12,24,.75) 100%), url("img/pic4.jpg") center/cover no-repeat; z-index:-1;
+      transform: scale(1.02);
+    }
+    .hero .display-4{letter-spacing:.5px}
+    .search-card input, .search-card select{ height:3.2rem }
+    .floating-badge{
+      position:absolute; right:2rem; bottom:2rem; background:#fff; color:#0b1220; border-radius:1rem; padding:.9rem 1.1rem; box-shadow:0 15px 35px rgba(0,0,0,.15);
+      display:flex; align-items:center; gap:.6rem; font-weight:600; font-size:.95rem
+    }
+    .floating-badge .dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); display:inline-block }
+
+    /* Sections */
+    .section-title{ font-weight:700; }
+    .section-sub{ color:var(--muted) }
+
+    /* Cards */
+    .destination-card{
+      border:0; overflow:hidden; border-radius:1rem; box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .destination-card:hover{ transform: translateY(-6px); box-shadow:0 16px 34px rgba(0,0,0,.12) }
+    .destination-card .badge{ backdrop-filter: blur(6px) }
+
+    /* Testimonials */
+    .quote-card{ border:0; border-left:4px solid var(--brand); }
+
+    /* Footer */
+    footer a{ color:#c9d7ff; text-decoration:none }
+    footer a:hover{ color:#fff }
+  </style>
+</head>
+<body>
+     
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Trip Mondo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#deals">Deals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stories">Stories</a></li>
+        </ul>
+        <a class="btn btn-primary ms-lg-3" href="#newsletter">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+<!-- Hero -->
+  <header class="hero pt-5">
+    <div class="container py-5">
+      <div class="row align-items-center justify-content-center text-center">
+        <div class="col-xl-9 col-lg-10">
+          <span class="badge rounded-pill text-bg-light text-dark mb-3">Top rated by 250k+ travelers</span>
+          <h1 class="display-4 fw-bold mb-3">Plan your next <span class="text-info">dream getaway</span></h1>
+          <p class="lead mb-4">Curated trips, hand-picked stays, and seamless booking — all in one place.</p>
+        </div>
+        <div class="col-12">
+          <div class="glass p-3 p-md-4 mt-2 search-card">
+            <form class="row g-2 g-md-3 align-items-center">
+              <div class="col-12 col-md-4">
+                <label class="form-label small mb-1">Where to?</label>
+                <input type="text" class="form-control" placeholder="City, beach, or country" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label small mb-1">Dates</label>
+                <input type="text" class="form-control" placeholder="DD/MM — DD/MM" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label small mb-1">Travelers</label>
+                <select class="form-select">
+                  <option>1 Adult</option>
+                  <option>2 Adults</option>
+                  <option>Family</option>
+                  <option>Group</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2 d-grid">
+                <button type="button" class="btn btn-primary btn-lg">Search</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-badge">
+      <span class="dot"></span> Real‑time deals updated hourly
+    </div>
+  </header>
+
+  <!-- Featured Destinations -->
+  <section id="destinations" class="py-5">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <h2 class="section-title mb-1">Featured Destinations</h2>
+          <p class="section-sub mb-0">From iconic skylines to hidden islands</p>
+        </div>
+        <a href="#" class="btn btn-outline-primary">View all</a>
+      </div>
+
+<div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card destination-card">
+            <div class="position-relative">
+              <img class="card-img-top" src="dubai.jpg" alt="Dubai" />
+              <span class="badge text-bg-light text-dark position-absolute top-0 start-0 m-3">$799</span>
+              <span class="badge text-bg-dark position-absolute bottom-0 end-0 m-3">4N/5D</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title mb-1">Dubai</h5>
+              <p class="card-text text-muted">Crystal clear waters and luxury resorts</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-warning">★★★★★</span>
+                <a href="#" class="btn btn-sm btn-primary">Book now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card destination-card">
+            <div class="position-relative">
+              <img class="card-img-top" src="bali.jpg" alt="Bali" />
+              <span class="badge text-bg-light text-dark position-absolute top-0 start-0 m-3">$499</span>
+              <span class="badge text-bg-dark position-absolute bottom-0 end-0 m-3">6N/7D</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title mb-1">Bali, Indonesia</h5>
+              <p class="card-text text-muted">Lush rice terraces and tranquil beaches.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-warning">★★★★☆</span>
+                <a href="#" class="btn btn-sm btn-primary">Book now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card destination-card">
+            <div class="position-relative">
+              <img class="card-img-top" src="img/kashmir.jpg" alt="Kashmir" />
+              <span class="badge text-bg-light text-dark position-absolute top-0 start-0 m-3">$999</span>
+              <span class="badge text-bg-dark position-absolute bottom-0 end-0 m-3">5N/6D</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title mb-1">Kashmir</h5>
+              <p class="card-text text-muted">The City of Love</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-warning">★★★★★</span>
+                <a href="#" class="btn btn-sm btn-primary">Book now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>        
+    </div>
+  </section> 
+  <!-- video -->
+
+    
+     <!-- Our Services -->
+<section id="services" class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Everything you need for a seamless journey</p>
+    </div>
+    <div class="row g-4">
+      <!-- Service 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 rounded-4 text-center p-4">
+          <div class="display-6 mb-3">✈️</div>
+          <h6 class="fw-bold">Flight Bookings</h6>
+          <p class="text-muted small mb-0">Compare and book flights with ease at the best prices.</p>
+        </div>
+      </div>
+      <!-- Service 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 rounded-4 text-center p-4">
+          <div class="display-6 mb-3">🏨</div>
+          <h6 class="fw-bold">Hotel Stays</h6>
+          <p class="text-muted small mb-0">Hand-picked accommodations tailored to your trip style.</p>
+        </div>
+      </div>
+      <!-- Service 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 rounded-4 text-center p-4">
+          <div class="display-6 mb-3">🛂</div>
+          <h6 class="fw-bold">Visa Assistance</h6>
+          <p class="text-muted small mb-0">Hassle-free visa support and documentation guidance.</p>
+        </div>
+      </div>
+      <!-- Service 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 rounded-4 text-center p-4">
+          <div class="display-6 mb-3">🎟</div>
+          <h6 class="fw-bold">Tours & Activities</h6>
+          <p class="text-muted small mb-0">Skip the lines with curated tours and exclusive experiences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section>
+
+  <!-- Limited-Time Deals -->
+  <section id="deals" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <img class="img-fluid rounded-4 shadow" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=1800&auto=format&fit=crop" alt="Beach" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge text-bg-primary mb-2">Limited Time</span>
+          <h2 class="section-title mb-3">Monsoon Mega Sale — up to 40% off</h2>
+          <p class="section-sub">Grab exclusive discounts on flights and stays across Asia & Europe. Flexible cancellations. No hidden fees.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-primary btn-lg" href="#">Grab the deal</a>
+            <a class="btn btn-outline-secondary btn-lg" href="#">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Why Us -->
+  <section id="why" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Why travel with Trip Mondo?</h2>
+        <p class="section-sub">We obsess over the details so you don’t have to</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="text-center p-4 h-100 rounded-4 border">
+            <div class="display-6 mb-2">💳</div>
+            <h6 class="fw-bold">Best price guarantee</h6>
+            <p class="text-muted small mb-0">Find it cheaper? We match it instantly.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="text-center p-4 h-100 rounded-4 border">
+            <div class="display-6 mb-2">🛡</div>
+            <h6 class="fw-bold">Secure bookings</h6>
+            <p class="text-muted small mb-0">Protected payments & easy refunds.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="text-center p-4 h-100 rounded-4 border">
+            <div class="display-6 mb-2">🗺</div>
+            <h6 class="fw-bold">Curated plans</h6>
+            <p class="text-muted small mb-0">Itineraries built by local experts.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="text-center p-4 h-100 rounded-4 border">
+            <div class="display-6 mb-2">📞</div>
+            <h6 class="fw-bold">24×7 support</h6>
+            <p class="text-muted small mb-0">We’re a chat or call away, anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories / Testimonials -->
+  <section id="stories" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Traveler stories</h2>
+        <p class="section-sub">Real memories from real journeys</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card quote-card h-100 p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.pravatar.cc/72?img=12" class="rounded-circle me-3" width="56" height="56" alt="Avatar" />
+              <div>
+                <strong>Neha Sharma</strong>
+                <div class="small text-muted">Bali Escape • July 2025</div>
+              </div>
+            </div>
+            <p class="mb-0">“Trip Mondo made our family trip effortless. The villa, the guide, even the café recommendations were perfect!”</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card quote-card h-100 p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.pravatar.cc/72?img=25" class="rounded-circle me-3" width="56" height="56" alt="Avatar" />
+              <div>
+                <strong>Alex Martin</strong>
+                <div class="small text-muted">Dubai • May 2025</div>
+              </div>
+            </div>
+            <p class="mb-0">“Seamless planning and amazing support. The alpine hut stay was the highlight of my year.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Newsletter -->
+  <section id="newsletter" class="py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="section-title">Get travel deals in your inbox</h2>
+          <p class="section-sub">Sign up for weekly inspiration and exclusive discounts.</p>
+          <form class="row g-2">
+            <div class="col-12 col-md-8">
+              <input type="email" class="form-control form-control-lg" placeholder="you@example.com" required />
+            </div>
+            <div class="col-12 col-md-4 d-grid">
+              <button class="btn btn-success btn-lg" type="submit">Subscribe</button>
+            </div>
+          </form>
+          <small class="text-muted d-block mt-2">We respect your privacy. Unsubscribe anytime.</small>
+        </div>
+        <div class="col-lg-6">
+          <img class="img-fluid rounded-4 shadow" src="img/pic1.jpg" alt="Newsletter" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <h5 class="fw-bold">Trip Mondo</h5>
+          <p class="text-light-50 small">Your trusted companion for flights, hotels, and unforgettable journeys.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-semibold">Company</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-semibold">Support</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Cancellation</a></li>
+            <li><a href="#">Travel alerts</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-semibold">Follow</h6>
+          <div class="d-flex gap-3">
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="LinkedIn">🔗</a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <div class="d-flex flex-wrap justify-content-between small text-secondary">
+        <span>© <span id="year"></span> Trip Mondo Pvt Ltd</span>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
